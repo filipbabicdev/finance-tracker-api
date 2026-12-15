@@ -1,0 +1,30 @@
+# App names are global on Fly.io; change this if the name is taken.
+app = "rooky-finance-tracker"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ENV = "production"
+  PORT = "8090"
+
+[http_service]
+  internal_port = 8090
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  # Checks "/" instead of "/health" on purpose: /health pings the database,
+  # which would keep Neon awake 24/7 and burn the free plan's compute hours.
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
