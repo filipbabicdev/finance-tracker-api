@@ -65,7 +65,7 @@ func run(m *testing.M) (int, error) {
 func resetDB(t *testing.T) {
 	t.Helper()
 	if _, err := testDB.Exec(`
-		TRUNCATE transactions, categories
+		TRUNCATE transactions, categories, accounts
 		RESTART IDENTITY CASCADE;
 	`); err != nil {
 		t.Fatalf("reset db: %v", err)

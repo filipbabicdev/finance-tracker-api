@@ -34,7 +34,10 @@ func main() {
 
 	r := gin.Default()
 	_ = r.SetTrustedProxies(nil)
-	handler.SetupRoutes(r, transactionHandler)
+
+	// Everything except / and /health requires a bearer token.
+	protected := r.Group("/", handler.BearerAuth(cfg.APIToken))
+	handler.SetupRoutes(protected, transactionHandler)
 
 	r.GET("/", handler.RootHandler(r, cfg.Env))
 	r.GET("/health", handler.HealthHandler(db))
