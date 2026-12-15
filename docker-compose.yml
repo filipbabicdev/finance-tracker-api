@@ -7,6 +7,7 @@ services:
       - DATABASE_URL=postgres://finance:finance@db:5432/finance?sslmode=disable
       - SERVER_PORT=8090
       - ENV=development
+      - API_TOKEN=${API_TOKEN:-dev-token}
     depends_on:
       db:
         condition: service_healthy
